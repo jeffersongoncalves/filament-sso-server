@@ -5,6 +5,7 @@ namespace JeffersonGoncalves\Filament\SsoServer\Resources\SsoActiveSessions;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use JeffersonGoncalves\Filament\SsoServer\Concerns\HasPluginNavigationGroup;
 use JeffersonGoncalves\Filament\SsoServer\Resources\SsoActiveSessions\Pages\ListSsoActiveSessions;
 use JeffersonGoncalves\Filament\SsoServer\Resources\SsoActiveSessions\Tables\SsoActiveSessionsTable;
@@ -43,8 +44,8 @@ class SsoActiveSessionResource extends Resource
     }
 
     // Sessions are issued by the token exchange, never by hand.
-    public static function canCreate(): bool
+    public static function getCreateAuthorizationResponse(): Response
     {
-        return false;
+        return Response::deny();
     }
 }
