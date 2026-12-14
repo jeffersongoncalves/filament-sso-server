@@ -22,7 +22,6 @@ use JeffersonGoncalves\SsoServer\SsoServerServiceProvider as LaravelSsoServerSer
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\Attributes\WithMigration;
 use Orchestra\Testbench\TestCase as Orchestra;
-use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 #[WithMigration]
 abstract class TestCase extends Orchestra
@@ -33,7 +32,6 @@ abstract class TestCase extends Orchestra
     protected function getPackageProviders($app): array
     {
         return [
-            BladeCaptureDirectiveServiceProvider::class,
             BladeHeroiconsServiceProvider::class,
             BladeIconsServiceProvider::class,
             // Must register before Livewire: it rebinds Livewire's DataStore.
